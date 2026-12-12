@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mwforgames — خط 2 (Almarai)</title>
+<meta name="description" content="mwforgames استوديو مستقل بيعمل تطبيقات وألعاب عربية على أندرويد: حكاية القمة، كورة برو، وسبّح.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="mwforgames — تطبيقات وألعاب">
+<meta property="og:description" content="استوديو مستقل بيعمل تطبيقات وألعاب عربية على أندرويد.">
+<meta property="og:image" content="https://mwforgames.github.io/mw-logo.svg">
+<meta property="og:url" content="https://mwforgames.github.io/">
+<meta name="theme-color" content="#f5f4f0">
+<link rel="icon" href="mw-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>body{font-family:'Almarai',system-ui,sans-serif;font-weight:400}h1{font-weight:800;letter-spacing:-.6px}.game h3,.block h2,.sec-top h2{font-weight:700}.lede{font-weight:400}</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="index.html"><img class="logo" src="mw-logo.svg" alt="mwforgames"></a>
+    <span class="wordmark">MWFORGAMES</span>
+    <nav class="nav-links">
+      <a href="#works">الأعمال</a>
+      <a href="#about">عن الاستوديو</a>
+      <a href="https://sabbih-app.github.io">سبّح</a>
+      <a class="pill" href="#works">شوف الأعمال</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="hero">
+    <span class="label"><i></i> استوديو مستقل</span>
+    <h1>بنصمم تطبيقات<br>وألعاب، <em>من الصفر</em>.</h1>
+    <p class="lede">mwforgames استوديو صغير. كل حاجة بتتصمم وتتبني وتنزل من هنا، على أندرويد، من غير حساب ولا متجر.</p>
+  </div>
+
+  <section id="works">
+    <div class="sec-top">
+      <h2>الأعمال</h2>
+      <span>٣ مشاريع</span>
+    </div>
+
+    <div class="game reveal">
+      <a class="shot" href="qemma.html"><img src="in-match.png" alt="حكاية القمة"></a>
+      <div class="game-body">
+        <h3>حكاية القمة</h3>
+        <p class="tag">لعبة كورة بمسيرتين: لاعب ومدرب · 637 نادي في 20 دوري</p>
+        <div class="row">
+          <a class="btn" href="https://www.mediafire.com/file/qj1dc42owziyu09/Hekayat_Al_Qemma.apk/file">حمّل اللعبة</a>
+          <a class="btn ghost" href="qemma.html">التفاصيل</a>
+          <span class="meta">v9-516 · 5.6 ميجا</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="works-grid">
+      <div class="game reveal" style="margin:0">
+        <div class="shot soon-tile">
+          <div class="soon-mark">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.4 16 10.3 14.5 15h-5L8 10.3z"/></svg>
+            <b>قريبًا</b>
+          </div>
+        </div>
+        <div class="game-body">
+          <h3>كورة برو</h3>
+          <p class="tag">لعبة ماتشات 5 ضد 5 بكروت وباكدجات</p>
+          <div class="row">
+            <span class="meta" style="margin:0">هتنزل هنا أول ما تخلص</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="game reveal" style="margin:0">
+        <a class="shot sabbih-tile" href="https://sabbih-app.github.io">
+          <div class="sabbih-mark">
+            <span>سبّح</span>
+            <b>أذكار · ورد · مصحف</b>
+          </div>
+        </a>
+        <div class="game-body">
+          <h3>سبّح</h3>
+          <p class="tag">تطبيق أذكار وورد ومصحف، مجاني وبدون إعلانات</p>
+          <div class="row">
+            <a class="btn ghost" href="https://sabbih-app.github.io">زور الموقع</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="sec-top"><h2>عن الاستوديو</h2><span>MW</span></div>
+    <div class="block reveal">
+      <p>شغل صغير ومباشر: فكرة، تصميم، بناء، ونزول. كل تطبيق وكل لعبة بتتعمل هنا من غير وسطاء، والتحميل على طول من الموقع.</p>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 mwforgames</span>
+    <span><a href="qemma.html">حكاية القمة</a> · <a href="https://sabbih-app.github.io">سبّح</a></span>
+  </footer>
+</main>
+
+<script>
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+</script>
+</body>
+</html>
