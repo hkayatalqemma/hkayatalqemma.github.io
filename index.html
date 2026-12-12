@@ -3,580 +3,114 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>حكاية القمة | تحميل اللعبة</title>
-<meta name="description" content="حكاية القمة: لعبة كرة قدم عربية على أندرويد. مسيرة لاعب ثلاثية الأبعاد ومسيرة مدرب، 637 نادي في 20 دوري، انتقالات وبطولات وجوائز. تحميل مباشر، وتشتغل أوفلاين.">
-<meta name="theme-color" content="#07130d">
+<title>mwforgames — تطبيقات وألعاب</title>
+<meta name="description" content="mwforgames استوديو مستقل بيعمل تطبيقات وألعاب عربية على أندرويد: حكاية القمة، كورة برو، وسبّح.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="حكاية القمة | تحميل اللعبة">
-<meta property="og:description" content="اكتب حكايتك من أول كرة لآخر كأس. مسيرة لاعب ومسيرة مدرب، 637 نادي في 20 دوري. تحميل مباشر على أندرويد.">
-<meta property="og:image" content="https://hkayatalqemma.github.io/icon.png">
-<meta property="og:url" content="https://hkayatalqemma.github.io/">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:title" content="mwforgames — تطبيقات وألعاب">
+<meta property="og:description" content="استوديو مستقل بيعمل تطبيقات وألعاب عربية على أندرويد.">
+<meta property="og:image" content="https://mwforgames.github.io/mw-logo.svg">
+<meta property="og:url" content="https://mwforgames.github.io/">
+<meta name="theme-color" content="#f5f4f0">
+<link rel="icon" href="mw-logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#06110b;
-    --bg-2:#0a2016;
-    --panel:rgba(255,255,255,.035);
-    --panel-2:rgba(255,255,255,.055);
-    --line:rgba(217,180,91,.22);
-    --line-soft:rgba(217,180,91,.12);
-    --gold:#d9b45b;
-    --gold-hi:#f5dfa6;
-    --gold-deep:#a5812f;
-    --text:#eef4ee;
-    --muted:#a8b8ac;
-    --muted-2:#82938a;
-    --green:#1f7a4d;
-    --radius:20px;
-    --maxw:1120px;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0;
-    background:
-      radial-gradient(1100px 620px at 78% -8%, rgba(217,180,91,.13), transparent 62%),
-      radial-gradient(900px 520px at 12% 8%, rgba(31,122,77,.22), transparent 65%),
-      linear-gradient(180deg,#06110b 0%, #071710 45%, #05100a 100%);
-    color:var(--text);
-    font-family:"IBM Plex Sans Arabic", system-ui, "Segoe UI", Tahoma, sans-serif;
-    font-weight:400;
-    line-height:1.75;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
-  a{color:inherit;text-decoration:none}
-  img{max-width:100%;display:block}
-  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px}
-
-  /* ---------- header ---------- */
-  header{
-    position:sticky;top:0;z-index:50;
-    backdrop-filter:blur(14px);
-    background:rgba(6,17,11,.78);
-    border-bottom:1px solid var(--line-soft);
-  }
-  .nav{display:flex;align-items:center;gap:18px;height:66px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;letter-spacing:.2px}
-  .brand img{width:34px;height:34px;border-radius:9px;box-shadow:0 0 0 1px var(--line), 0 6px 18px rgba(0,0,0,.45)}
-  .nav-links{display:flex;gap:22px;margin-inline-start:auto;font-size:14.5px;color:var(--muted)}
-  .nav-links a{position:relative;padding:6px 0;transition:color .2s}
-  .nav-links a:hover{color:var(--gold-hi)}
-  .nav-cta{
-    font-size:14px;font-weight:600;color:#0b1a11;
-    background:linear-gradient(180deg,var(--gold-hi),var(--gold) 55%,var(--gold-deep));
-    padding:9px 18px;border-radius:999px;white-space:nowrap;
-    box-shadow:0 6px 18px rgba(217,180,91,.22);
-  }
-  @media(max-width:820px){.nav-links{display:none}}
-
-  /* ---------- hero ---------- */
-  .hero{position:relative;padding:64px 0 40px;overflow:hidden}
-  .hero::before{
-    content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
-    background:
-      repeating-linear-gradient(90deg, rgba(255,255,255,.035) 0 2px, transparent 2px 96px),
-      radial-gradient(700px 300px at 50% 0%, rgba(217,180,91,.10), transparent 70%);
-    mask-image:linear-gradient(180deg, #000 0%, transparent 85%);
-  }
-  .hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
-  .eyebrow{
-    display:inline-flex;align-items:center;gap:8px;
-    font-size:12.5px;font-weight:600;letter-spacing:.6px;color:var(--gold);
-    border:1px solid var(--line);background:rgba(217,180,91,.07);
-    padding:6px 13px;border-radius:999px;margin-bottom:20px;
-  }
-  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
-  h1{
-    font-size:clamp(38px,6.2vw,68px);
-    line-height:1.12;margin:0 0 14px;font-weight:700;letter-spacing:-.5px;
-    background:linear-gradient(180deg,#fffdf6 10%, var(--gold-hi) 55%, var(--gold) 100%);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    text-shadow:0 18px 40px rgba(217,180,91,.12);
-  }
-  .tagline{font-size:clamp(17px,2.4vw,21px);color:#dfe8df;margin:0 0 10px;font-weight:500}
-  .sub{color:var(--muted);font-size:15.5px;max-width:56ch;margin:0 0 26px}
-  .cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-  .btn{
-    display:inline-flex;align-items:center;gap:10px;
-    padding:15px 28px;border-radius:14px;font-weight:700;font-size:16.5px;
-    transition:transform .18s ease, box-shadow .18s ease, background .18s;
-  }
-  .btn-gold{
-    color:#0a1810;
-    background:linear-gradient(180deg,var(--gold-hi),var(--gold) 52%,var(--gold-deep));
-    box-shadow:0 14px 34px rgba(217,180,91,.26), inset 0 1px 0 rgba(255,255,255,.5);
-  }
-  .btn-gold:hover{transform:translateY(-2px);box-shadow:0 18px 42px rgba(217,180,91,.34), inset 0 1px 0 rgba(255,255,255,.5)}
-  .btn-ghost{
-    color:var(--text);border:1px solid var(--line);background:rgba(255,255,255,.03);
-    font-weight:600;font-size:15.5px;
-  }
-  .btn-ghost:hover{background:rgba(217,180,91,.09);transform:translateY(-2px)}
-  .btn svg{flex:0 0 auto}
-  .alt-dl{margin:12px 0 0;font-size:13px;color:var(--muted-2)}
-  .alt-dl a{color:var(--gold);text-decoration:underline;text-underline-offset:3px}
-  .under-cta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:13.5px;color:var(--muted-2)}
-  .under-cta span{display:inline-flex;align-items:center;gap:6px}
-  .tick{color:var(--gold)}
-
-  .crest-wrap{position:relative;display:grid;place-items:center}
-  .crest-glow{
-    position:absolute;width:78%;aspect-ratio:1;border-radius:50%;
-    background:radial-gradient(circle, rgba(217,180,91,.34), rgba(217,180,91,0) 66%);
-    filter:blur(6px);
-  }
-  .crest{
-    position:relative;width:min(320px,74%);border-radius:28px;
-    box-shadow:0 30px 70px rgba(0,0,0,.6), 0 0 0 1px var(--line), 0 0 60px rgba(217,180,91,.14);
-  }
-  @media(max-width:880px){
-    .hero{padding:40px 0 30px}
-    .hero-grid{grid-template-columns:1fr;gap:26px;text-align:center}
-    .crest-wrap{order:-1}
-    .crest{width:min(230px,58%)}
-    .sub{margin-inline:auto}
-    .cta-row,.under-cta{justify-content:center}
-  }
-
-  /* ---------- facts strip ---------- */
-  .facts{
-    margin-top:52px;display:grid;grid-template-columns:repeat(4,1fr);
-    border:1px solid var(--line-soft);border-radius:var(--radius);
-    background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
-    overflow:hidden;
-  }
-  .fact{padding:18px 20px;text-align:center;border-inline-start:1px solid var(--line-soft)}
-  .fact:first-child{border-inline-start:none}
-  .fact b{display:block;font-size:19px;color:var(--gold-hi);font-weight:600;line-height:1.4}
-  .fact span{font-size:12.5px;color:var(--muted-2)}
-  @media(max-width:700px){
-    .facts{grid-template-columns:repeat(2,1fr)}
-    .fact:nth-child(3){border-inline-start:none}
-    .fact:nth-child(n+3){border-top:1px solid var(--line-soft)}
-  }
-
-  /* ---------- sections ---------- */
-  section{padding:72px 0;scroll-margin-top:80px}
-  .sec-head{max-width:64ch;margin-bottom:34px}
-  .sec-kicker{font-size:12.5px;font-weight:700;letter-spacing:1.4px;color:var(--gold);margin:0 0 10px}
-  h2{font-size:clamp(26px,3.6vw,38px);margin:0 0 10px;font-weight:700;letter-spacing:-.3px;line-height:1.25}
-  .sec-head p{color:var(--muted);margin:0;font-size:15.5px}
-
-  /* ---------- trailer ---------- */
-  .player{
-    position:relative;border-radius:var(--radius);overflow:hidden;
-    border:1px solid var(--line);background:#040d08;
-    box-shadow:0 26px 60px rgba(0,0,0,.55);
-  }
-  .player video{width:100%;display:block;aspect-ratio:16/9;background:#040d08}
-  .player-cap{
-    display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;
-    padding:14px 20px;border-top:1px solid var(--line-soft);font-size:13.5px;color:var(--muted);
-  }
-  .player-cap b{color:var(--gold-hi);font-weight:600}
-
-  /* ---------- gallery ---------- */
-  .gallery{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  .shot{
-    position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line-soft);
-    background:#08160f;cursor:zoom-in;transition:transform .2s, border-color .2s;
-  }
-  .shot:hover{transform:translateY(-3px);border-color:var(--line)}
-  .shot img{width:100%;aspect-ratio:844/390;object-fit:cover}
-  .shot figcaption{
-    position:absolute;inset-inline:0;bottom:0;
-    padding:26px 16px 12px;font-size:13.5px;font-weight:600;
-    background:linear-gradient(0deg, rgba(4,13,8,.94), rgba(4,13,8,0));
-  }
-  @media(max-width:760px){.gallery{grid-template-columns:1fr}}
-
-  /* ---------- features ---------- */
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-  .card{
-    padding:24px 22px;border-radius:16px;border:1px solid var(--line-soft);
-    background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.012));
-    transition:border-color .2s, transform .2s;
-  }
-  .card:hover{border-color:var(--line);transform:translateY(-2px)}
-  .card h3{margin:12px 0 6px;font-size:17px;font-weight:600;color:var(--gold-hi)}
-  .card p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.7}
-  .ico{
-    width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
-    border:1px solid var(--line);background:rgba(217,180,91,.08);color:var(--gold);
-  }
-  @media(max-width:900px){.cards{grid-template-columns:1fr 1fr}}
-  @media(max-width:600px){.cards{grid-template-columns:1fr}}
-
-  /* ---------- modes ---------- */
-  .modes{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  .mode{
-    position:relative;padding:30px 26px;border-radius:var(--radius);overflow:hidden;
-    border:1px solid var(--line);
-    background:
-      radial-gradient(420px 200px at 100% 0%, rgba(217,180,91,.14), transparent 70%),
-      linear-gradient(180deg, rgba(255,255,255,.055), rgba(255,255,255,.015));
-  }
-  .mode .num{font-size:12.5px;letter-spacing:2px;color:var(--gold);font-weight:700}
-  .mode h3{margin:8px 0 10px;font-size:24px;font-weight:700}
-  .mode p{margin:0 0 16px;color:var(--muted);font-size:15px}
-  .mode ul{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:14.5px}
-  .mode li{display:flex;gap:9px;color:#dbe6dc}
-  .mode li::before{content:"";flex:0 0 auto;width:6px;height:6px;margin-top:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px rgba(217,180,91,.8)}
-  @media(max-width:760px){.modes{grid-template-columns:1fr}}
-
-  /* ---------- install ---------- */
-  .install-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
-  .steps{list-style:none;margin:0;padding:0;counter-reset:s}
-  .steps li{
-    position:relative;padding:0 0 22px 0;padding-inline-start:52px;counter-increment:s;
-  }
-  .steps li::before{
-    content:counter(s);
-    position:absolute;inset-inline-start:0;top:0;
-    width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
-    font-weight:700;font-size:15px;color:#0a1810;
-    background:linear-gradient(180deg,var(--gold-hi),var(--gold));
-    box-shadow:0 0 0 4px rgba(217,180,91,.10);
-  }
-  .steps li:not(:last-child)::after{
-    content:"";position:absolute;inset-inline-start:16.5px;top:36px;bottom:2px;width:1px;
-    background:linear-gradient(180deg, var(--line), transparent);
-  }
-  .file{
-    display:inline-block;direction:ltr;unicode-bidi:isolate;white-space:nowrap;
-    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;
-    background:rgba(217,180,91,.10);border:1px solid var(--line);color:var(--gold-hi);
-    padding:1px 7px;border-radius:7px;vertical-align:middle;
-  }
-  .steps b{display:block;font-size:15.5px;margin-bottom:2px}
-  .steps span{color:var(--muted);font-size:14.5px}
-  .note{
-    margin-top:6px;padding:18px 20px;border-radius:14px;
-    border:1px solid var(--line-soft);background:rgba(217,180,91,.055);
-    font-size:14px;color:#e6ecdf;
-  }
-  .note b{color:var(--gold-hi)}
-  .side{
-    padding:24px;border-radius:var(--radius);border:1px solid var(--line-soft);
-    background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
-    position:sticky;top:86px;
-  }
-  .side h3{margin:0 0 4px;font-size:17px}
-  .side p{margin:0 0 18px;color:var(--muted);font-size:13.5px}
-  .side .btn{width:100%;justify-content:center}
-  .side dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;margin:20px 0 0;font-size:13.5px}
-  .side dt{color:var(--muted-2)}
-  .side dd{margin:0;text-align:start;color:#dfe8df}
-  @media(max-width:860px){.install-grid{grid-template-columns:1fr}.side{position:static}}
-
-  /* ---------- faq ---------- */
-  details{
-    border:1px solid var(--line-soft);border-radius:14px;padding:0 18px;
-    background:rgba(255,255,255,.025);margin-bottom:10px;
-  }
-  details[open]{border-color:var(--line);background:rgba(217,180,91,.045)}
-  summary{
-    cursor:pointer;padding:16px 0;font-weight:600;font-size:15.5px;list-style:none;
-    display:flex;align-items:center;justify-content:space-between;gap:14px;
-  }
-  summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";color:var(--gold);font-size:20px;line-height:1;font-weight:400}
-  details[open] summary::after{content:"–"}
-  details p{margin:0 0 16px;color:var(--muted);font-size:14.5px}
-
-  /* ---------- footer ---------- */
-  footer{
-    border-top:1px solid var(--line-soft);padding:34px 0 44px;margin-top:40px;
-    color:var(--muted-2);font-size:13.5px;
-  }
-  .foot{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
-  .foot .brand{font-size:15px;color:var(--text)}
-  .foot .brand img{width:28px;height:28px}
-  .foot a:hover{color:var(--gold-hi)}
-
-  /* ---------- lightbox ---------- */
-  .lb{
-    position:fixed;inset:0;z-index:100;display:none;place-items:center;
-    background:rgba(3,9,6,.93);padding:20px;cursor:zoom-out;
-  }
-  .lb.on{display:grid}
-  .lb img{max-width:min(1100px,96vw);max-height:88vh;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.7)}
-
-  @media(max-width:600px){
-    .tagline{font-size:18.5px}
-    .sub{font-size:16.5px;line-height:1.85}
-    .btn{font-size:17.5px;padding:16px 26px}
-    .card p,.mode p,.steps span,.note,.side p,details p,.fact span{font-size:15px}
-    .steps b,.card h3{font-size:16px}
-    .sec-head p{font-size:16px}
-  }
-  .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease, transform .6s ease}
-  .reveal.in{opacity:1;transform:none}
-  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="#top">
-      <img src="icon.png" alt="شعار حكاية القمة">
-      <span>حكاية القمة</span>
-    </a>
+    <a href="index.html"><img class="logo" src="mw-logo.svg" alt="mwforgames"></a>
+    <span class="wordmark">MWFORGAMES</span>
     <nav class="nav-links">
-      <a href="#trailer">البرومو</a>
-      <a href="#shots">لقطات</a>
-      <a href="#features">المميزات</a>
-      <a href="#install">طريقة التركيب</a>
-      <a href="#faq">أسئلة</a>
+      <a href="#works">الأعمال</a>
+      <a href="#about">عن الاستوديو</a>
+      <a href="https://sabbih-app.github.io">سبّح</a>
+      <a class="pill" href="#works">شوف الأعمال</a>
     </nav>
-    <a class="nav-cta" href="https://www.mediafire.com/file/qj1dc42owziyu09/Hekayat_Al_Qemma.apk/file">تحميل</a>
   </div>
 </header>
 
-<main id="top">
+<main class="wrap">
 
   <div class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="eyebrow"><span class="dot"></span> نسخة الأندرويد · v9-516</div>
-        <h1>حكاية القمة</h1>
-        <p class="tagline">اكتب حكايتك من أول كرة لآخر كأس.</p>
-        <p class="sub">لعبة كرة قدم عربية على موبايلك: مسيرة لاعب بملاعب ثلاثية الأبعاد، ومسيرة مدرب بتفاوض وانتقالات وبطولات. تحميل مباشر، من غير حساب، وتشتغل من غير نت.</p>
-        <div class="cta-row">
-          <a class="btn btn-gold" href="https://www.mediafire.com/file/qj1dc42owziyu09/Hekayat_Al_Qemma.apk/file">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/></svg>
-            تحميل اللعبة
-          </a>
-          <a class="btn btn-ghost" href="#trailer">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-            شوف البرومو
-          </a>
-        </div>
-        <p class="alt-dl">أو نزّل من <a href="https://github.com/hkayatalqemma/hkayatalqemma.github.io/releases/download/v9-516/hekayat-al-qemma-v9-516.apk">نسخة جيت هاب</a></p>
-        <div class="under-cta">
-          
-          <span><b class="tick">✓</b> حوالي 5.6 ميجا</span>
-          <span><b class="tick">✓</b> أندرويد 7 وأحدث</span>
-          <span><b class="tick">✓</b> تشتغل أوفلاين</span>
-        </div>
-      </div>
-      <div class="crest-wrap">
-        <div class="crest-glow"></div>
-        <img class="crest" src="icon.png" alt="شعار حكاية القمة">
-      </div>
-    </div>
-
-    <div class="wrap">
-      <div class="facts">
-        <div class="fact"><b>مسيرتين</b><span>لاعب ومدرب</span></div>
-        <div class="fact"><b>637 نادي</b><span>في 20 دوري</span></div>
-        <div class="fact"><b>عربي بالكامل</b><span>واجهة من اليمين للشمال</span></div>
-        <div class="fact"><b>بدون نت</b><span>تلعب في أي مكان</span></div>
-      </div>
-    </div>
+    <span class="label"><i></i> استوديو مستقل</span>
+    <h1>بنصمم تطبيقات<br>وألعاب، <em>من الصفر</em>.</h1>
+    <p class="lede">mwforgames استوديو صغير. كل حاجة بتتصمم وتتبني وتنزل من هنا، على أندرويد، من غير حساب ولا متجر.</p>
   </div>
 
-  <section id="trailer">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="sec-kicker">البرومو</p>
-        <h2>15 ثانية من جو اللعبة</h2>
-        <p>من بداية المسيرة لحد رفع الكأس.</p>
-      </div>
-      <div class="player reveal">
-        <video controls playsinline preload="metadata" poster="poster.jpg">
-          <source src="teaser.mp4" type="video/mp4">
-          متصفحك مش بيدعم تشغيل الفيديو. تقدر تنزّله من هنا: <a href="teaser.mp4">teaser.mp4</a>
-        </video>
-        <div class="player-cap">
-          <span><b>1920×1080</b> · 15 ثانية · صوت الملعب</span>
-          <span>الفيديو من نفس نسخة اللعبة اللي هتنزّلها</span>
+  <section id="works">
+    <div class="sec-top">
+      <h2>الأعمال</h2>
+      <span>٣ مشاريع</span>
+    </div>
+
+    <div class="game reveal">
+      <a class="shot" href="qemma.html"><img src="in-match.png" alt="حكاية القمة"></a>
+      <div class="game-body">
+        <h3>حكاية القمة</h3>
+        <p class="tag">لعبة كورة بمسيرتين: لاعب ومدرب · 637 نادي في 20 دوري</p>
+        <div class="row">
+          <a class="btn" href="https://www.mediafire.com/file/qj1dc42owziyu09/Hekayat_Al_Qemma.apk/file">حمّل اللعبة</a>
+          <a class="btn ghost" href="qemma.html">التفاصيل</a>
+          <span class="meta">v9-516 · 5.6 ميجا</span>
         </div>
       </div>
     </div>
-  </section>
 
-  <section id="shots">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="sec-kicker">لقطات من اللعبة</p>
-        <h2>شكل الشاشات على الموبايل</h2>
-        <p>اضغط على أي صورة تكبّرها.</p>
-      </div>
-      <div class="gallery reveal">
-        <figure class="shot"><img src="create-player.png" alt="شاشة إنشاء لاعب"><figcaption>إنشاء اللاعب: الاسم، الطول، القدم، الرقم</figcaption></figure>
-        <figure class="shot"><img src="in-match.png" alt="لقطة من داخل المباراة"><figcaption>داخل الملعب: تمرير، تسديد، سرعة، مهارة</figcaption></figure>
-        <figure class="shot"><img src="cup-final.png" alt="شاشة نهائي الكأس المحلي"><figcaption>نهائي الكأس المحلي وإحصائياتك</figcaption></figure>
-        <figure class="shot"><img src="season-awards.png" alt="حفل نهاية الموسم"><figcaption>حفل نهاية الموسم: الترتيب وجوائز الموسم</figcaption></figure>
-        <figure class="shot"><img src="records.png" alt="شاشة خزنة الكؤوس"><figcaption>خزنة الكؤوس وسجل الإنجازات</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section id="features">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="sec-kicker">المميزات</p>
-        <h2>اللي بتقدمه اللعبة</h2>
-      </div>
-      <div class="cards reveal">
-        <div class="card">
-          <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7.5 15.5 10l-1.3 4h-4.4L8.5 10z"/></svg></div>
-          <h3>ماتشات ثلاثية الأبعاد</h3>
-          <p>ملاعب وأجواء ماتش حقيقية، وكاميرا قريبة من اللاعب في مسيرة اللاعب.</p>
-        </div>
-        <div class="card">
-          <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/></svg></div>
-          <h3>637 نادي في 20 دوري</h3>
-          <p>40 درجة، درجتين لكل دوري، وتقدر تختار ناديك من أول يوم.</p>
-        </div>
-        <div class="card">
-          <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h11l-2.5-2.5M20 17H9l2.5 2.5"/></svg></div>
-          <h3>انتقالات وتفاوض</h3>
-          <p>عروض من الأندية، ميزانية انتقالات، وإعارات، وكل قرار بيغيّر مسيرتك.</p>
-        </div>
-        <div class="card">
-          <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M12 13v4"/><path d="M8 21h8"/></svg></div>
-          <h3>بطولات وجوائز</h3>
-          <p>كؤوس ودوري، وحفل نهاية موسم بجوائز الهداف وأفضل لاعب والحذاء الذهبي.</p>
-        </div>
-        <div class="card">
-          <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h4l2.5-6 4 12 2.5-6h5"/></svg></div>
-          <h3>تحكم في الماتش</h3>
-          <p>أزرار تمرير وتسديد وسرعة ومهارة، وتقدر تغيّر الخطط أثناء المباراة.</p>
-        </div>
-        <div class="card">
-          <div class="ico"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M5 7l-2 6h4zM19 7l-2 6h4z"/></svg></div>
-          <h3>عربي وخفيفة</h3>
-          <p>واجهة عربية بالكامل من اليمين للشمال، وحجم صغير يشتغل على أي موبايل.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="modes">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="sec-kicker">طريقتين للعب</p>
-        <h2>اختار حكايتك</h2>
-      </div>
-      <div class="modes reveal">
-        <div class="mode">
-          <div class="num">01</div>
-          <h3>مسيرة لاعب</h3>
-          <p>ابدأ لاعب 17 سنة، اصنع شكلك ورقمك ومركزك، والعالم بيتفرج.</p>
-          <ul>
-            <li>ماتشات ثلاثية الأبعاد بمهارات وتسديد</li>
-            <li>تقييم بعد كل ماتش وإحصائيات موسمك</li>
-            <li>عروض من أندية أكبر مع كل موسم ناجح</li>
-            <li>جوائز نهاية الموسم ورفع الكؤوس</li>
-          </ul>
-        </div>
-        <div class="mode">
-          <div class="num">02</div>
-          <h3>مسيرة مدرب</h3>
-          <p>اختار أي نادي من أول يوم، وابني فريقك من الدكة للملعب.</p>
-          <ul>
-            <li>ميزانية انتقالات وإعارات وتفاوض</li>
-            <li>جدول ماتشات ودوري وكؤوس</li>
-            <li>ثقة مجلس الإدارة ونتايجك</li>
-            <li>مؤتمرات وإعلام وجوائز نهاية الموسم</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="install">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="sec-kicker">التركيب</p>
-        <h2>طريقة تنزيل اللعبة وتثبيتها على أندرويد</h2>
-        <p>دقيقة واحدة ومش محتاج حساب ولا متجر.</p>
-      </div>
-      <div class="install-grid reveal">
-        <ol class="steps">
-          <li><b>اضغط «تحميل اللعبة»</b><span>هينزل ملف APK اسمه <code class="file">hekayat-al-qemma-v9-516.apk</code> وحجمه حوالي 5.6 ميجا.</span></li>
-          <li><b>لو المتصفح سألك</b><span>«تنزيل هذا النوع من الملفات؟» اضغط «تنزيل» أو «موافق». ده تحذير عادي لأي ملف APK.</span></li>
-          <li><b>افتح الملف</b><span>من إشعار التنزيل، أو من مدير الملفات ← مجلد <span dir="ltr">Download</span>.</span></li>
-          <li><b>اسمح بالتثبيت من المصدر</b><span>لو ظهرت رسالة إن المتصفح مش مسموح له: اضغط «الإعدادات» ← «تثبيت تطبيقات غير معروفة» ← فعّل السماح للمتصفح، وبعدها ارجع للصفحة.</span></li>
-          <li><b>اضغط «تثبيت»</b><span>لو ظهر تحذير Play Protect: اضغط «مزيد من التفاصيل» ← «تثبيت على أي حال». اللعبة مش من متجر جوجل، فبينبّهك عادي.</span></li>
-          <li><b>افتح اللعبة</b><span>وخلي الموبايل بالعرض (لفّه أفقي)، اللعبة متصممة بالعرض.</span></li>
-        </ol>
-        <aside class="side">
-          <h3>نزّل النسخة الأخيرة</h3>
-          <p>v9-516 · أندرويد 7 وأحدث · 5.6 ميجا</p>
-          <a class="btn btn-gold" href="https://www.mediafire.com/file/qj1dc42owziyu09/Hekayat_Al_Qemma.apk/file">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 12 5 5 5-5"/><path d="M5 21h14"/></svg>
-            تحميل الـAPK
-          </a>
-          <div class="note" style="margin-top:18px">
-            <b>بتحدّث؟</b> نزّل النسخة الجديدة وثبّتها فوق القديمة. نفس التوقيع، فمش محتاج تشيل اللعبة.
+    <div class="works-grid">
+      <div class="game reveal" style="margin:0">
+        <div class="shot soon-tile">
+          <div class="soon-mark">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.4 16 10.3 14.5 15h-5L8 10.3z"/></svg>
+            <b>قريبًا</b>
           </div>
-          <dl>
-            <dt>الإصدار</dt><dd>v9-516</dd>
-            <dt>الحجم</dt><dd>5.6 ميجا</dd>
-            <dt>أندرويد</dt><dd>7.0 وأحدث</dd>
-            <dt>اللغة</dt><dd>عربي</dd>
-            <dt>الإنترنت</dt><dd>مش مطلوب</dd>
-          </dl>
-        </aside>
+        </div>
+        <div class="game-body">
+          <h3>كورة برو</h3>
+          <p class="tag">لعبة ماتشات 5 ضد 5 بكروت وباكدجات</p>
+          <div class="row">
+            <span class="meta" style="margin:0">هتنزل هنا أول ما تخلص</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="game reveal" style="margin:0">
+        <a class="shot sabbih-tile" href="https://sabbih-app.github.io">
+          <div class="sabbih-mark">
+            <span>سبّح</span>
+            <b>أذكار · ورد · مصحف</b>
+          </div>
+        </a>
+        <div class="game-body">
+          <h3>سبّح</h3>
+          <p class="tag">تطبيق أذكار وورد ومصحف، مجاني وبدون إعلانات</p>
+          <div class="row">
+            <a class="btn ghost" href="https://sabbih-app.github.io">زور الموقع</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="faq">
-    <div class="wrap">
-      <div class="sec-head reveal">
-        <p class="sec-kicker">أسئلة</p>
-        <h2>أسئلة متكررة</h2>
-      </div>
-      <div class="reveal">
-        
-        <details><summary>محتاجة إنترنت؟</summary><p>لأ، اللعبة بتشتغل أوفلاين. النت مطلوب بس لتنزيل الملف.</p></details>
-        <details><summary>بتشتغل على أي أندرويد؟</summary><p>أندرويد 7.0 (API 24) وأحدث. حجمها صغير فبتشتغل على الموبايلات المتوسطة.</p></details>
-        <details><summary>في نسخة آيفون؟</summary><p>لسه لأ، النسخة الحالية أندرويد بس.</p></details>
-        <details><summary>ليه جوجل بيحذرني وقت التثبيت؟</summary><p>لأن الملف مش نازل من متجر Play، فـ Play Protect بينبّه على أي تطبيق خارج المتجر. اضغط «تثبيت على أي حال» وكمل عادي.</p></details>
-        <details><summary>لو نزّلت نسخة جديدة هعمل إيه؟</summary><p>ثبّتها فوق القديمة على طول. النسخ بتتوقّع بنفس التوقيع، فمش لازم تمسح اللعبة الأول.</p></details>
-      </div>
+  <section id="about">
+    <div class="sec-top"><h2>عن الاستوديو</h2><span>MW</span></div>
+    <div class="block reveal">
+      <p>شغل صغير ومباشر: فكرة، تصميم، بناء، ونزول. كل تطبيق وكل لعبة بتتعمل هنا من غير وسطاء، والتحميل على طول من الموقع.</p>
     </div>
   </section>
+
+  <footer>
+    <span>© 2026 mwforgames</span>
+    <span><a href="qemma.html">حكاية القمة</a> · <a href="https://sabbih-app.github.io">سبّح</a></span>
+  </footer>
 </main>
 
-<footer>
-  <div class="wrap foot">
-    <a class="brand" href="#top"><img src="icon.png" alt=""><span>حكاية القمة</span></a>
-    <div>© 2026 حكاية القمة</div>
-    <div style="display:flex;gap:18px">
-      <a href="https://www.mediafire.com/file/qj1dc42owziyu09/Hekayat_Al_Qemma.apk/file">تحميل</a>
-      <a href="#trailer">البرومو</a>
-      <a href="#install">طريقة التركيب</a>
-    </div>
-  </div>
-</footer>
-
-<div class="lb" id="lb"><img alt=""></div>
-
 <script>
-  // lightbox
-  var lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
-  document.querySelectorAll('.shot img').forEach(function(img){
-    img.addEventListener('click', function(){ lbImg.src = img.src; lb.classList.add('on'); });
-  });
-  lb.addEventListener('click', function(){ lb.classList.remove('on'); lbImg.src=''; });
-  document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ lb.classList.remove('on'); } });
-
-  // reveal on scroll
   var io = new IntersectionObserver(function(es){
     es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+  }, {threshold:.12});
   document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
 </script>
 </body>
